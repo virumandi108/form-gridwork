@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Innovation Voucher Program application · Arifa Innovation &amp; Incubation Council</title>
+<script>
+/* Set the entrance state before the page paints; recover the static page if startup fails. */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('entrance-pending');
+  window.entranceFallback = window.setTimeout(() => {
+    document.documentElement.classList.remove('entrance-pending');
+  }, 4500);
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Inter, embedded (latin subset) so the page renders identically offline ── */
+
+
+
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Scale system
+   Every measurement below is written in reference pixels (the 1447 × 1087
+   artboard) and multiplied by --u, "one reference pixel".  On desktop --u is
+   chosen so the artboard fits the viewport; the photo card absorbs any extra
+   width or height, so the screen is always filled edge to edge with no bands.
+   ───────────────────────────────────────────────────────────────────────── */
+:root{
+  --u: clamp(0.70px, min(100vw / 1447, 100vh / 1087), 2.4px);
+  --page: #FDFEFD;
+  --ink: #101A20;
+  --ink-2: #6E767C;
+  --ink-3: #8A9196;
+  --line: #DCE0DD;
+  --green: #1F4D37;
+  --btn: #20513A;
+  --select: #1D4A35;
+  --sage: #ECF2EC;
+  --tile: 61;           /* hero pattern cell, ref px */
+}
+@supports (height: 100dvh){
+  :root{ --u: clamp(0.70px, min(100vw / 1447, 100dvh / 1087), 2.4px); }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-feature-settings:"cv11" 0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit}
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+.shell{
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  /* photo ≈55% / form ≈45%: the form column never drops below its reference width */
+  grid-template-columns:minmax(0,1fr) max(calc(508.7 * var(--u)), 45%);
+  padding:calc(11.5 * var(--u)) 0 calc(15.7 * var(--u)) calc(15.6 * var(--u));
+}
+
+/* ── Hero card ─────────────────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:0 calc(24 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+  background:#9fb39a;
+  min-height:calc(560 * var(--u));
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+.hero__img,.hero__vid{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 22%;   /* keeps her face in frame as the card changes shape */
+  z-index:-3;
+  user-select:none;-webkit-user-drag:none;
+}
+.hero__vid{z-index:-3;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hero__vid.is-on{opacity:1}
+/* bottom glass: progressive blur + soft dark wash behind the testimonial */
+.hero__glass{
+  position:absolute;left:0;right:0;bottom:0;
+  height:calc(var(--glass-h, 360) * var(--u));
+  z-index:-2;
+  pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(16,46,28,var(--glass-a,.30)) 55%, rgba(16,46,28,var(--glass-a2,.22)) 100%);
+  -webkit-backdrop-filter:blur(calc(var(--glass-b, 22) * var(--u)));
+          backdrop-filter:blur(calc(var(--glass-b, 22) * var(--u)));
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 var(--glass-m, 35%));
+          mask-image:linear-gradient(180deg, transparent 0%, #000 var(--glass-m, 35%));
+}
+
+/* top-left tile pattern (cut-outs + frosted tiles) */
+.hero__pattern{
+  position:absolute;left:0;top:0;
+  width:calc(4 * var(--tile) * var(--u));
+  height:calc(4 * var(--tile) * var(--u));
+  pointer-events:none;
+}
+.hero__pattern svg{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.frost{
+  position:absolute;
+  width:calc(var(--tile) * var(--u));
+  height:calc(var(--tile) * var(--u));
+  left:calc(var(--c) * var(--tile) * var(--u));
+  top:calc(var(--r) * var(--tile) * var(--u));
+  border-radius:calc(var(--tile) * 15 / 61 * var(--u));
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(calc(8 * var(--u)));
+          backdrop-filter:blur(calc(8 * var(--u)));
+  z-index:1;
+}
+
+/* testimonial */
+.quote{
+  position:relative;
+  margin:0;
+  padding:0 calc(40 * var(--u)) calc(var(--q-pb, 46) * var(--u)) calc(40 * var(--u));
+  color:#fff;
+}
+.quote blockquote{
+  margin:0;
+  max-width:calc(772 * var(--u));
+  font-weight:500;
+  font-size:calc(31.35 * var(--u));
+  line-height:calc(45.5 * var(--u));
+  letter-spacing:calc(0.16 * var(--u));
+}
+.quote__foot{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:calc(24 * var(--u));
+  margin-top:calc(var(--q-gap, 27) * var(--u));
+}
+.quote figcaption{display:flex;flex-direction:column}
+.quote__name{
+  font-weight:600;
+  font-size:calc(20.5 * var(--u));
+  line-height:calc(28 * var(--u));
+}
+.quote__role{
+  font-weight:500;
+  font-size:calc(16.25 * var(--u));
+  line-height:calc(24 * var(--u));
+  margin-top:calc(var(--role-mt, 2) * var(--u));
+}
+.quote__nav{
+  display:flex;gap:calc(31 * var(--u));
+  margin-right:calc(1.5 * var(--u));
+  margin-bottom:calc(var(--nav-mb, -1) * var(--u));
+}
+.arrow{
+  width:calc(59 * var(--u));height:calc(59 * var(--u));
+  padding:0;border:0;background:none;border-radius:50%;
+  cursor:pointer;display:block;
+  transition:transform .2s ease, background-color .2s ease;
+}
+.arrow svg{display:block;width:100%;height:100%;overflow:visible}
+.arrow:hover{background:rgba(255,255,255,.08)}
+.arrow:active{transform:scale(.96)}
+.arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ── Right panel ───────────────────────────────────────────────────────── */
+.panel{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(var(--p-top, 15) * var(--u)) calc(48 * var(--u)) 0;
+}
+.panel__inner{width:calc(432 * var(--u))}
+
+.brand{
+  display:flex;align-items:center;
+  height:calc(22 * var(--u));
+  gap:calc(9 * var(--u));
+  color:var(--ink);text-decoration:none;
+}
+.brand svg{width:calc(24 * var(--u));height:calc(24 * var(--u));flex:none;display:block;transform:translateY(calc(-1.25 * var(--u)))}
+.brand span{
+  color:var(--green);
+  font-weight:600;
+  font-size:calc(24 * var(--u));
+  line-height:calc(28 * var(--u));
+  letter-spacing:calc(-0.22 * var(--u));
+}
+
+.title{
+  margin:calc(var(--h1-mt, 50.5) * var(--u)) 0 0;
+  font-weight:700;
+  font-size:calc(26 * var(--u));
+  line-height:calc(32 * var(--u));
+  letter-spacing:calc(-0.65 * var(--u));
+}
+.lede{
+  margin:calc(var(--sub-mt, 8) * var(--u)) 0 0;
+  font-weight:400;
+  font-size:calc(17.15 * var(--u));
+  line-height:calc(24 * var(--u));
+  color:var(--ink-2);
+}
+
+.tools{
+  margin:calc(var(--grid-mt, 34) * var(--u)) 0 0;
+  padding:0;border:0;min-width:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:calc(19 * var(--u));
+  row-gap:calc(18 * var(--u));
+}
+.tools legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool{
+  position:relative;
+  display:block;
+  height:calc(130.5 * var(--u));
+  padding:calc(15 * var(--u)) calc(16 * var(--u)) 0 calc(16 * var(--u));
+  border-radius:calc(11 * var(--u));
+  background:#fff;
+  box-shadow:inset 0 0 0 calc(1 * var(--u)) var(--line);
+  cursor:pointer;
+  transition:box-shadow .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tool input{position:absolute;opacity:0;pointer-events:none}
+.tool:has(input:checked){background:var(--sage);box-shadow:inset 0 0 0 calc(2 * var(--u)) var(--select)}
+.tool:has(input:focus-visible){outline:2px solid var(--select);outline-offset:3px}
+.tool__mark{
+  position:absolute;
+  top:calc(11.5 * var(--u));right:calc(13 * var(--u));
+  width:calc(20 * var(--u));height:calc(20 * var(--u));
+  border-radius:50%;
+  box-shadow:inset 0 0 0 calc(1 * var(--u)) var(--line);
+  display:grid;place-items:center;
+  transition:background-color .15s ease, box-shadow .15s ease;
+}
+.tool__mark svg{width:100%;height:100%;opacity:0;transition:opacity .15s ease}
+.tool:has(input:checked) .tool__mark{background:var(--select);box-shadow:none}
+.tool:has(input:checked) .tool__mark svg{opacity:1}
+
+.app{
+  display:block;
+  width:calc(44 * var(--u));height:calc(44 * var(--u));
+  border-radius:calc(11 * var(--u));
+  padding:calc(2 * var(--u));
+  background:#EEF1EE;
+}
+.app__face{
+  width:100%;height:100%;
+  border-radius:calc(9 * var(--u));
+  display:grid;place-items:center;
+  font-weight:700;
+  font-size:calc(17 * var(--u));
+  letter-spacing:calc(-0.3 * var(--u));
+  color:#fff;
+  overflow:hidden;
+}
+.app__face svg,.app__face img{display:block;width:100%;height:100%}
+.tool__name{
+  display:block;
+  margin-top:calc(var(--name-mt, 11.5) * var(--u));
+  font-weight:600;
+  font-size:calc(16.75 * var(--u));
+  line-height:calc(23 * var(--u));
+  letter-spacing:calc(-0.25 * var(--u));
+  color:var(--ink);
+}
+.tool__link{
+  display:inline-flex;align-items:center;
+  gap:calc(5 * var(--u));
+  font-weight:400;
+  font-size:calc(16.75 * var(--u));
+  line-height:calc(23 * var(--u));
+  color:var(--ink-2);
+  text-decoration:none;
+}
+.tool__link svg{width:calc(15 * var(--u));height:calc(15 * var(--u));flex:none;color:var(--ink-3);transform:translateY(calc(-1 * var(--u)))}
+.tool__link:hover{color:var(--ink)}
+
+.cta{
+  display:block;width:100%;
+  margin-top:calc(var(--btn-mt, 43) * var(--u));
+  height:calc(53 * var(--u));
+  border:0;border-radius:999px;
+  background:var(--btn);
+  color:#fff;
+  font-weight:600;
+  font-size:calc(19 * var(--u));
+  letter-spacing:calc(-0.12 * var(--u));
+  cursor:pointer;
+  transition:background-color .15s ease, transform .15s ease;
+}
+.cta:hover{background:#2A6247}
+.cta:active{transform:translateY(1px)}
+.cta:focus-visible{outline:2px solid var(--select);outline-offset:3px}
+
+.foot{
+  margin:calc(var(--foot-mt, 38.7) * var(--u)) 0 0;
+  text-align:center;
+  font-weight:400;
+  font-size:calc(16 * var(--u));
+  line-height:calc(24 * var(--u));
+  color:var(--ink-2);
+}
+.foot a{
+  color:var(--green);font-weight:600;
+  text-decoration:underline;
+  text-decoration-thickness:calc(1.5 * var(--u));
+  text-underline-offset:calc(3 * var(--u));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Responsive modes
+   B  Tablet (portrait tablets, small windows): photo on top, wide form below
+      with a 3-column tool grid. Fills exactly one screen.
+   C  Phone portrait: compact tool cards, everything fits one screen, no scroll.
+   D  Phone landscape / very short windows: side-by-side again, compact form.
+   In B, C and D the page is locked to the viewport height (100dvh) and every
+   size scales from both width and height, so nothing ever needs to scroll.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* ── shared by B, C, D: fixed one-screen shell ── */
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1180px), (orientation: landscape) and (max-height: 500px){
+  html,body{overflow:hidden}
+  .shell{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  .hero{min-height:0;container:hero / size}
+  .quote blockquote{
+    display:-webkit-box;-webkit-box-orient:vertical;
+    -webkit-line-clamp:var(--lines, 4);line-clamp:var(--lines, 4);
+    overflow:hidden;
+  }
+}
+
+/* ── B · Tablet ── */
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1180px){
+  :root{ --u: clamp(0.72px, min(100vw / 780, 100vh / 1024), 1.3px); --tile: 50; }
+  @supports (height: 100dvh){ :root{ --u: clamp(0.72px, min(100vw / 780, 100dvh / 1024), 1.3px); } }
+  .shell{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto;
+    padding:calc(12 * var(--u)) calc(12 * var(--u)) 0;
+  }
+  .hero{border-radius:0 calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u))}
+  .hero__img{object-position:62% 16%}
+  .hero__glass{--glass-h:300}
+  .quote{padding:0 calc(28 * var(--u)) calc(24 * var(--u))}
+  .quote blockquote{max-width:calc(640 * var(--u));font-size:calc(21 * var(--u));line-height:calc(30 * var(--u));letter-spacing:calc(-0.1 * var(--u))}
+  .quote__foot{margin-top:calc(18 * var(--u))}
+  .quote__name{font-size:calc(17 * var(--u));line-height:calc(24 * var(--u))}
+  .quote__role{font-size:calc(14 * var(--u));line-height:calc(20 * var(--u));margin-top:0}
+  .quote__nav{gap:calc(12 * var(--u));margin:0}
+  .arrow{width:calc(46 * var(--u));height:calc(46 * var(--u))}
+
+  .panel{
+    justify-content:center;
+    padding:calc(30 * var(--u)) calc(16 * var(--u)) calc(26 * var(--u));
+  }
+  .panel__inner{width:100%;max-width:calc(640 * var(--u))}
+  .title{margin-top:calc(26 * var(--u))}
+  .lede{margin-top:calc(6 * var(--u))}
+  .tools{
+    margin-top:calc(26 * var(--u));
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    column-gap:calc(14 * var(--u));row-gap:calc(14 * var(--u));
+  }
+  .tool{height:calc(124 * var(--u))}
+  .tool__name{margin-top:calc(10 * var(--u))}
+  .cta{margin-top:calc(26 * var(--u))}
+  .foot{margin-top:calc(18 * var(--u))}
+}
+
+/* ── compact tool cards, used by C and D ── */
+@media (max-width: 600px), (orientation: landscape) and (max-height: 500px){
+  .tool{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"app name" "app link";
+    align-content:center;
+    column-gap:calc(10 * var(--u));
+    height:max(46px, calc(var(--card-h, 60) * var(--u)));
+    padding:0 calc(11 * var(--u));
+    border-radius:calc(10 * var(--u));
+  }
+  .app{grid-area:app;align-self:center;width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:calc(9 * var(--u));padding:calc(1.5 * var(--u))}
+  .app__face{border-radius:calc(7.5 * var(--u));font-size:max(10px, calc(13 * var(--u)))}
+  .tool__name{
+    grid-area:name;margin:0;
+    padding-right:calc(22 * var(--u));
+    font-size:max(12px, calc(14.5 * var(--u)));
+    line-height:max(16px, calc(19 * var(--u)));
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .tool__link{
+    grid-area:link;min-width:0;
+    display:block;overflow:hidden;text-overflow:ellipsis;
+    font-size:max(11px, calc(13 * var(--u)));
+    line-height:max(15px, calc(18 * var(--u)));
+    white-space:nowrap;
+  }
+  .tool__link svg{display:inline-block;vertical-align:-0.1em;margin-left:calc(4 * var(--u));width:max(10px, calc(12 * var(--u)));height:max(10px, calc(12 * var(--u)));transform:none}
+  .tool__mark{top:calc(9 * var(--u));right:calc(9 * var(--u));width:calc(18 * var(--u));height:calc(18 * var(--u))}
+  .brand{height:max(18px, calc(20 * var(--u)));gap:calc(8 * var(--u))}
+  .brand svg{width:max(15px, calc(18 * var(--u)));height:max(15px, calc(18 * var(--u)));transform:none}
+  .brand span{font-size:max(15px, calc(18 * var(--u)));line-height:max(18px, calc(20 * var(--u)))}
+  .title{font-size:max(18px, calc(22 * var(--u)));line-height:max(23px, calc(28 * var(--u)));letter-spacing:calc(-0.5 * var(--u))}
+  .lede{margin-top:calc(4 * var(--u));font-size:max(12.5px, calc(14.5 * var(--u)));line-height:max(17px, calc(20 * var(--u)))}
+  .cta{height:max(38px, calc(46 * var(--u)));font-size:max(14px, calc(16 * var(--u)))}
+  .foot{font-size:max(12.5px, calc(14 * var(--u)));line-height:max(17px, calc(20 * var(--u)))}
+  .foot a{text-underline-offset:calc(2.5 * var(--u))}
+  .quote__name{font-size:max(13px, calc(15 * var(--u)));line-height:max(18px, calc(20 * var(--u)))}
+  .quote__role{font-size:max(11px, calc(12.5 * var(--u)));line-height:max(15px, calc(17 * var(--u)))}
+  .arrow{width:calc(38 * var(--u));height:calc(38 * var(--u))}
+  .quote__nav{gap:calc(8 * var(--u))}
+}
+
+/* ── C · Phone portrait ── */
+@media (max-width: 600px){
+  :root{ --u: clamp(0.6px, min(100vw / 400, 100vh / 830), 1.15px); --tile: 34; }
+  @supports (height: 100dvh){ :root{ --u: clamp(0.6px, min(100vw / 400, 100dvh / 830), 1.15px); } }
+  .shell{padding:calc(10 * var(--u)) calc(10 * var(--u)) 0}
+  .hero{border-radius:0 calc(18 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u))}
+  .hero__img{object-position:44% 12%;transform:scale(1.18);transform-origin:50% 16%}
+  .hero__glass{--glass-h:250}
+  .quote{padding:0 calc(18 * var(--u)) calc(16 * var(--u))}
+  .quote blockquote{font-size:max(13px, calc(16.5 * var(--u)));line-height:max(18px, calc(23 * var(--u)));letter-spacing:0;--lines:3}
+  .quote__foot{margin-top:calc(12 * var(--u))}
+  .panel{padding:calc(18 * var(--u)) calc(8 * var(--u)) calc(14 * var(--u))}
+  .panel__inner{max-width:none}
+  .title{margin-top:calc(16 * var(--u))}
+  .tools{margin-top:calc(16 * var(--u));grid-template-columns:1fr 1fr;column-gap:calc(10 * var(--u));row-gap:calc(10 * var(--u))}
+  .cta{margin-top:calc(16 * var(--u))}
+  .foot{margin-top:calc(12 * var(--u))}
+}
+
+/* ── D · Phone landscape / very short windows ── */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{ --u: clamp(0.6px, min(100vw / 900, 100vh / 400), 1.1px); --tile: 30; --card-h: 54; }
+  @supports (height: 100dvh){ :root{ --u: clamp(0.6px, min(100vw / 900, 100dvh / 400), 1.1px); } }
+  .shell{
+    grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+    grid-template-rows:minmax(0,1fr);
+    padding:calc(10 * var(--u)) 0 calc(10 * var(--u)) calc(10 * var(--u));
+  }
+  .hero{border-radius:0 calc(16 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u))}
+  .hero__img{object-position:60% 18%;transform:none}
+  .hero__glass{--glass-h:220}
+  .quote{padding:0 calc(16 * var(--u)) calc(14 * var(--u))}
+  .quote blockquote{font-size:max(12.5px, calc(15 * var(--u)));line-height:max(17px, calc(21 * var(--u)));letter-spacing:0;--lines:3}
+  .quote__foot{margin-top:calc(10 * var(--u))}
+  .panel{justify-content:center;align-items:center;padding:calc(8 * var(--u)) calc(22 * var(--u))}
+  .panel__inner{width:100%;max-width:calc(560 * var(--u))}
+  .brand{height:max(18px, calc(18 * var(--u)))}
+  .title{margin-top:calc(10 * var(--u));font-size:max(16px, calc(19 * var(--u)));line-height:max(21px, calc(24 * var(--u)))}
+  .lede{margin-top:calc(2 * var(--u))}
+  .tools{margin-top:calc(12 * var(--u));grid-template-columns:1fr 1fr;column-gap:calc(8 * var(--u));row-gap:calc(8 * var(--u))}
+  .cta{margin-top:calc(12 * var(--u));height:max(36px, calc(40 * var(--u)))}
+  .foot{margin-top:calc(8 * var(--u))}
+}
+
+/* small landscape phones: two columns so domains never get cut */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 1000px){
+  .tools{grid-template-columns:repeat(3, minmax(0,1fr))}
+}
+@media (orientation: landscape) and (max-height: 360px){
+  .lede{display:none}
+  .tools{row-gap:calc(6 * var(--u))}
+}
+
+/* photo card too short for the full quote: trim it gracefully */
+@container hero (max-height: 340px){ .quote blockquote{--lines:2} }
+@container hero (max-height: 250px){ .quote blockquote{display:none} .quote__foot{margin-top:0} }
+@container hero (max-width: 300px){ .quote__nav{display:none} }
+
+/* short, wide desktop windows: never clip */
+@media (min-width: 901px) and (max-height: 640px) and (min-height: 501px){
+  .panel{padding-top:calc(24 * var(--u));padding-bottom:calc(24 * var(--u))}
+}
+/* Initial states occupy their final layout space. The photo and its pattern never move. */
+html.entrance-pending .quote blockquote,
+html.entrance-pending .quote__foot,
+html.entrance-pending .brand,
+html.entrance-pending .title,
+html.entrance-pending .lede,
+html.entrance-pending .tool,
+html.entrance-pending .cta,
+html.entrance-pending .foot{opacity:0}
+html.entrance-pending .quote blockquote,
+html.entrance-pending .title{clip-path:inset(0 0 100% 0)}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+  .hero__vid{display:none}
+}
+
+/* ── IVP flow additions (template colours/radii/motion only) ── */
+.step[hidden]{display:none!important}
+.progress{height:4px;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.progressfill{height:100%;width:0;border-radius:99px;transition:width .64s cubic-bezier(0.22,1,0.36,1)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qnum{font-weight:600;white-space:nowrap;padding-top:3px}
+.q{font-weight:600;margin:0}
+.qdesc{margin-top:6px}
+.fld{width:100%;font-size:16px;outline:none}
+.fld.area{resize:vertical;min-height:120px}
+.wordcount{font-size:13px;margin-top:8px;text-align:right}
+.actions{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.actions .okbtn{width:auto;margin-top:0;padding-left:28px;padding-right:28px}
+.hint{font-size:13px}
+.skipbtn{background:none;border:0;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.err{margin-top:14px;font-weight:600;font-size:14px}
+@keyframes ivpshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.shake{animation:ivpshake .45s cubic-bezier(0.22,1,0.36,1)}
+.upload{margin-top:18px}
+.filein{position:absolute;opacity:0;pointer-events:none}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px;cursor:pointer;text-align:center;transition:all .15s}
+.dropicon{font-size:22px;font-weight:700}
+.filechip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 14px}
+.fileremove{background:none;border:0;font-size:20px;cursor:pointer;line-height:1}
+.teamcount{display:flex;align-items:center;gap:14px;margin-top:18px}
+.teamcount .fld.small{width:90px}
+.teamrow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}
+.teamfield label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.memberno{padding-bottom:12px}
+.rowremove{background:none;border:0;font-size:22px;cursor:pointer;padding-bottom:8px}
+.addrow{margin-top:16px;background:none;cursor:pointer;font-weight:600;padding:10px 16px}
+.budgetrows{margin-top:8px}
+.budgetrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.budgetrow label{font-weight:500}
+.money{display:flex;align-items:center;gap:8px}
+.money .fld{width:150px;text-align:right}
+.meter{margin-top:18px}
+.meterhead{display:flex;justify-content:space-between;align-items:baseline}
+.metertrack{height:8px;border-radius:99px;overflow:hidden;margin-top:8px}
+.meterfill{height:100%;width:0;border-radius:99px;transition:width .64s cubic-bezier(0.22,1,0.36,1)}
+.meterticks{display:flex;justify-content:space-between;font-size:12px;margin-top:6px}
+.meternote{font-size:13px;margin-top:6px}
+.kicker{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.summary{margin-top:16px}
+.summary>div{display:flex;align-items:baseline;gap:12px;padding:10px 0}
+.summary dt{font-weight:600;min-width:110px}
+.summary dd{flex:1;margin:0;overflow-wrap:anywhere}
+.editbtn{background:none;border:0;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.footbar{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.progresslabel{font-size:13px}
+.navbtns{display:flex;gap:8px}
+.navbtn{width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;transition:transform .2s ease,background-color .2s ease}
+.navbtn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.progressfill,.meterfill{transition:none}}
+
+.progress{background:var(--sage)} .progressfill{background:var(--btn)}
+.panel__inner{max-height:calc(100dvh - calc(30 * var(--u)));overflow-y:auto;scrollbar-width:none;padding:calc(10 * var(--u)) 2px}
+.panel__inner::-webkit-scrollbar{display:none}
+.qnum{color:var(--green);font-size:max(14px,calc(16 * var(--u)))}
+.q{font-size:max(20px,calc(24 * var(--u)));line-height:1.25;letter-spacing:calc(-0.4 * var(--u))}
+.qdesc{color:var(--ink-2);font-size:max(14px,calc(16 * var(--u)));line-height:1.45}
+.fld{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:calc(11 * var(--u));background:#fff;color:var(--ink);transition:box-shadow .15s ease,border-color .15s ease}
+.fld:focus{border-color:var(--select);box-shadow:0 0 0 2px var(--sage)}
+.wordcount{color:var(--ink-3)} .wordcount.ok{color:var(--green);font-weight:600}
+.hint{color:var(--ink-3)} .skipbtn{color:var(--green)} .err{color:#b3261e}
+.drop{border:1.5px dashed var(--line);border-radius:calc(11 * var(--u));color:var(--ink-2);background:#fff}
+.drop:hover,.drop.drag{border-color:var(--select);background:var(--sage)}
+.dropicon{color:var(--green)}
+.filechip{background:var(--sage);border-radius:calc(11 * var(--u));font-weight:500}
+.addrow{border:1px solid var(--line);border-radius:999px;color:var(--green)}
+.addrow:hover{background:var(--sage)}
+.budgetrow{border-bottom:1px solid var(--line)} .budgetrow .fld{margin-top:0}
+.metertrack{background:var(--sage)} .meterfill{background:var(--btn)}
+.meterticks,.meternote{color:var(--ink-3)} .kicker{color:var(--green)}
+.reviewtitle{font-size:max(22px,calc(26 * var(--u)));letter-spacing:calc(-0.65 * var(--u));margin:8px 0 0}
+.summary>div{border-bottom:1px solid var(--line)} .editbtn{color:var(--green)}
+.progresslabel{color:var(--ink-3)}
+.navbtn{border:1px solid var(--line);background:#fff;color:var(--green)}
+.navbtn:hover{background:var(--sage)}
+.step .tools{margin-top:22px}
+
+</style>
+</head>
+<body>
+<main class="shell">
+
+  <!-- ── Photo card ─────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Customer story">
+    <img class="hero__img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/61db05ee-e08b-47b7-8ab6-541c5c510237.jpg" alt="" width="1356" height="1528" decoding="async">
+    <video class="hero__vid" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/221f7a06-5ecc-40b6-9ece-26f1f982db64.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <div class="hero__glass"></div>
+
+    <div class="hero__pattern" aria-hidden="true">
+      <!-- frosted tiles (50% white + blur) -->
+      <i class="frost" style="--c:2;--r:0"></i>
+      <i class="frost" style="--c:3;--r:1"></i>
+      <i class="frost" style="--c:0;--r:2"></i>
+      <i class="frost" style="--c:2;--r:2"></i>
+      <i class="frost" style="--c:1;--r:3"></i>
+      <i class="frost" style="--c:3;--r:3"></i>
+      <!-- cut-outs: page-coloured cells and the rounded notches along the card edge -->
+      <svg viewBox="0 0 244 244" preserveAspectRatio="none">
+        <g fill="#FDFEFD">
+          <rect x="-1" y="-1" width="62" height="62"/>
+          <path d="M61 61H107A15 15 0 0 1 122 76V107A15 15 0 0 1 107 122H76A15 15 0 0 1 61 107Z"/>
+          <path d="M61 46A15 15 0 0 0 76 61H61Z"/>
+          <path d="M46 61A15 15 0 0 1 61 76V61Z"/>
+          <path d="M46 0H76A15 15 0 0 0 61 15A15 15 0 0 0 46 0Z"/>
+          <path d="M107 0H137A15 15 0 0 0 122 15A15 15 0 0 0 107 0Z"/>
+          <path d="M168 0H198A15 15 0 0 0 183 15A15 15 0 0 0 168 0Z"/>
+          <path d="M0 46V76A15 15 0 0 1 15 61A15 15 0 0 1 0 46Z"/>
+          <path d="M0 107V137A15 15 0 0 1 15 122A15 15 0 0 1 0 107Z"/>
+          <path d="M0 168V198A15 15 0 0 1 15 183A15 15 0 0 1 0 168Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <figure class="quote">
+      <blockquote>Funding for the hard middle of building — prototype, testing and the road to market.</blockquote>
+      <div class="quote__foot">
+        <figcaption>
+          <span class="quote__name">Innovation Voucher Program</span>
+          <span class="quote__role">Arifa Innovation &amp; Incubation Council</span>
+        </figcaption>
+        <div class="quote__nav">
+          <button class="arrow" type="button" aria-label="Previous story">
+            <svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="29" cy="29" r="28.25" stroke-opacity=".85" stroke-width="1.5"/>
+              <path d="M39.5 29H18.5M18.5 29L29 18.5M18.5 29L29 39.5" stroke-width="2"/>
+            </svg>
+          </button>
+          <button class="arrow" type="button" aria-label="Next story">
+            <svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="29" cy="29" r="28.25" stroke-opacity=".85" stroke-width="1.5"/>
+              <path d="M18.5 29H39.5M39.5 29L29 18.5M39.5 29L29 39.5" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ── Form panel ─────────────────────────────────────────────── -->
+  <section class="panel">
+    <form class="panel__inner" id="ivp-form" action="#" onsubmit="return false">
+      <a class="brand" href="#" aria-label="Arifa Innovation and Incubation Council home">
+        <svg viewBox="0 0 21 21" aria-hidden="true"><path d="M9.8 20.2C3.2 19.4.2 13.6 1 2.6c7.4.9 10.6 6.8 8.8 17.6z" fill="#1F4D37"/><path d="M11.2 20.2c-.9-7.6 1.6-13.4 8.8-16.4 1.5 8.6-1.6 14.6-8.8 16.4z" fill="#2F6B4C"/><path d="M9.8 20.2C8.6 13.4 6.2 9 3 6.2M11.2 20.2c.9-5.6 3.2-9.8 6.8-12.8" stroke="#FDFEFD" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>
+        <span>AIIC · IVP</span>
+      </a>
+
+      <div class="progress" role="progressbar" aria-label="Application progress"><div class="progressfill" id="progress-fill"></div></div>
+      <section class="step" data-step data-validate="none">
+        <h1 class="title">Innovation Voucher Program application</h1>
+        <p class="lede">Arifa Innovation &amp; Incubation Council. Tell us about your project, your team and your budget — one question at a time. The problem statement and proposed solution must each be at least 80 words, in your own words.</p>
+        <fieldset class="tools">
+          <legend>Vouchers</legend>
+          <label class="tool"><input type="radio" name="voucher_preview" value="A"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">A</span></span><span class="tool__name">Voucher A</span><span class="tool__link">INR 3,00,000</span></label>
+          <label class="tool"><input type="radio" name="voucher_preview" value="B"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">B</span></span><span class="tool__name">Voucher B</span><span class="tool__link">INR 7,00,000</span></label>
+        </fieldset>
+        <button class="cta" type="button" data-next>Start application</button>
+        <p class="foot">Takes a few minutes · <a href="#" onclick="return false">About AIIC</a></p>
+        <p class="err" role="alert" aria-live="assertive" hidden></p>
+      </section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">1 →</span><div><label class="q" for="applicant_name">What's your name?</label><p class="qdesc">Your full name — this is who the decision email is addressed to.</p></div></div><input class="fld" id="applicant_name" name="applicant_name" type="text" placeholder="Type your answer here..." autocomplete="name"><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="email"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">2 →</span><div><label class="q" for="applicant_email">What's your email?</label><p class="qdesc">We email the manager's decision to this address, so double-check it.</p></div></div><input class="fld" id="applicant_email" name="applicant_email" type="email" placeholder="name@example.com" autocomplete="email"><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="phone"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">3 →</span><div><label class="q" for="applicant_phone">And your phone number?</label><p class="qdesc">A number we can reach you on about your application.</p></div></div><input class="fld" id="applicant_phone" name="applicant_phone" type="tel" placeholder="+91 ..." autocomplete="tel"><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">4 →</span><div><p class="q" id="q-4">Which voucher are you applying for?</p><p class="qdesc">Choose the voucher that fits your project budget.</p></div></div><fieldset class="tools choices" aria-labelledby="q-4"><legend>Which voucher are you applying for?</legend><label class="tool choice"><input type="radio" name="voucher" value="A"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">A</span></span><span class="tool__name">Voucher A — INR 3,00,000</span><span class="tool__link">For focused prototype work: design, materials and fabrication.</span></label><label class="tool choice"><input type="radio" name="voucher" value="B"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">B</span></span><span class="tool__name">Voucher B — INR 7,00,000</span><span class="tool__link">For larger builds that also need testing, certification and commercialisation support.</span></label></fieldset><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">5 →</span><div><label class="q" for="incubation_center">Which incubation center are you with?</label><p class="qdesc">Name of the incubation center for this project.</p></div></div><input class="fld" id="incubation_center" name="incubation_center" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">6 →</span><div><label class="q" for="mentor_name">Who is your mentor?</label><p class="qdesc">Optional — your faculty or industry mentor, if you have one.</p></div></div><input class="fld" id="mentor_name" name="mentor_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span><button type="button" class="skipbtn" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="10" data-file-exts=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden><div class="qhead"><span class="qnum" aria-hidden="true">7 →</span><div><label class="q" for="consent_letter">Attach your Knowledge Partner consent letter</label><p class="qdesc">Signed PDF, DOC, DOCX, JPG or PNG. Maximum 10 MB.</p></div></div>
+      <div class="upload" data-upload>
+        <input class="filein" id="consent_letter" name="consent_letter" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+        <label class="drop" for="consent_letter"><span class="dropicon" aria-hidden="true">↑</span>
+          <span><strong>Choose file</strong> or drag here</span><small>Size limit 10 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+          <button type="button" class="fileremove" data-remove-file aria-label="Remove file">×</button></div>
+      </div><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">8 →</span><div><label class="q" for="project_title">What's your project called?</label><p class="qdesc">Your project title — concise and descriptive.</p></div></div><input class="fld" id="project_title" name="project_title" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">9 →</span><div><label class="q" for="product_name">And the product name?</label><p class="qdesc">The working brand or product name.</p></div></div><input class="fld" id="product_name" name="product_name" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">10 →</span><div><label class="q" for="innovation_type">What type of innovation is it?</label><p class="qdesc">For example: Product, Process, Service, Business Model, Deep Tech / Hardware, Software / AI.</p></div></div><input class="fld" id="innovation_type" name="innovation_type" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">11 →</span><div><label class="q" for="sector">Which sector is it in?</label><p class="qdesc">Your primary sector.</p></div></div><input class="fld" id="sector" name="sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="required"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">12 →</span><div><label class="q" for="sub_sector">And the sub sector?</label><p class="qdesc">For example: Precision Irrigation, Diagnostic Imaging.</p></div></div><input class="fld" id="sub_sector" name="sub_sector" type="text" placeholder="Type your answer here..."><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="choice"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">13 →</span><div><p class="q" id="q-13">Is it a new invention, or an upgrade?</p><p class="qdesc">Is it an invention or an upgrade to an existing product or service?</p></div></div><fieldset class="tools choices" aria-labelledby="q-13"><legend>Is it a new invention, or an upgrade?</legend><label class="tool choice"><input type="radio" name="invention_or_upgrade" value="New invention"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">A</span></span><span class="tool__name">New invention</span><span class="tool__link">A product or service that does not exist yet.</span></label><label class="tool choice"><input type="radio" name="invention_or_upgrade" value="Upgrade to existing product/service"><span class="tool__mark" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 7.08 8.44 12.92 5.83 10.31" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="app" aria-hidden="true"><span class="app__face" style="background:var(--green)">B</span></span><span class="tool__name">Upgrade to existing product/service</span><span class="tool__link">An improvement on something already in the market.</span></label></fieldset><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><div class="qhead"><span class="qnum" aria-hidden="true">14 →</span><div><label class="q" for="problem_statement">What problem are you solving?</label><p class="qdesc">Problem statement — the specific gap, who faces it, and why current alternatives fall short. At least 80 words, in your own words.</p></div></div><textarea class="fld area" id="problem_statement" name="problem_statement" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="problem_statement" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="minwords" data-min-words="80" hidden><div class="qhead"><span class="qnum" aria-hidden="true">15 →</span><div><label class="q" for="proposed_solution">What is your proposed solution?</label><p class="qdesc">Proposed solution — the core mechanism or approach behind it. At least 80 words, in your own words.</p></div></div><textarea class="fld area" id="proposed_solution" name="proposed_solution" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="proposed_solution" data-min-words="80">0 words / min 80</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">16 →</span><div><label class="q" for="detailed_description">Describe it in detail.</label><p class="qdesc">Detailed description of the product and services: architecture, components, workflows, deliverables and user experience.</p></div></div><textarea class="fld area" id="detailed_description" name="detailed_description" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="detailed_description">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">17 →</span><div><label class="q" for="scope">What is the scope of the project?</label><p class="qdesc">Scope — what is in scope for this phase, target users, and boundaries.</p></div></div><textarea class="fld area" id="scope" name="scope" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="scope">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">18 →</span><div><label class="q" for="need">Why is this project needed?</label><p class="qdesc">Need — market urgency, operational pain points, and evidence of demand.</p></div></div><textarea class="fld area" id="need" name="need" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="need">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">19 →</span><div><label class="q" for="competitive_technical_advantage">What is your competitive and technical advantage?</label><p class="qdesc">Your technical approach against existing competitors or standards.</p></div></div><textarea class="fld area" id="competitive_technical_advantage" name="competitive_technical_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="competitive_technical_advantage">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">20 →</span><div><label class="q" for="social_environmental_impact">What is the social and environmental impact?</label><p class="qdesc">Sustainability, energy, waste, employment or community outcomes.</p></div></div><textarea class="fld area" id="social_environmental_impact" name="social_environmental_impact" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="social_environmental_impact">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">21 →</span><div><label class="q" for="collaborations">Who are you collaborating with?</label><p class="qdesc">Collaborations with other companies or organisations, universities or labs — or “None at present”.</p></div></div><textarea class="fld area" id="collaborations" name="collaborations" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="collaborations">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">22 →</span><div><label class="q" for="tangible_benefits">What tangible benefits do you expect?</label><p class="qdesc">Quantify time saved, yield gain, error reduction, revenue or cost reductions.</p></div></div><textarea class="fld area" id="tangible_benefits" name="tangible_benefits" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="tangible_benefits">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="textarea"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">23 →</span><div><label class="q" for="price_advantage">What is the price advantage to customers?</label><p class="qdesc">Unit cost or total cost of ownership against alternatives.</p></div></div><textarea class="fld area" id="price_advantage" name="price_advantage" rows="5" placeholder="Type your answer here..."></textarea><p class="wordcount" data-count-for="price_advantage">0 words</p><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="team"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">24 →</span><div><label class="q" for="team_member_count">Who is on your team?</label><p class="qdesc">Number of team members, and each member's role and discipline.</p></div></div>
+      <div class="teamcount"><label for="team_member_count">Number of team members</label>
+        <input class="fld small" id="team_member_count" name="team_member_count" type="number" min="1" max="50" step="1" value="1"></div>
+      <div id="team-members" class="teammembers">
+        <div class="teamrow"><span class="memberno"><b>01</b></span>
+          <div class="teamfield"><label>Member 1 role</label><input class="fld" name="team_role" type="text" placeholder="Role"></div>
+          <div class="teamfield"><label>Member 1 discipline</label><input class="fld" name="team_discipline" type="text" placeholder="Discipline"></div>
+          <button type="button" class="rowremove" aria-label="Remove team member">×</button></div>
+      </div>
+      <button type="button" class="addrow" id="add-team-member">+ Add team member</button><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="optional"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">25 →</span><div><label class="q" for="team_diversity_description">Anything about your team's diversity?</label><p class="qdesc">Optional — describe the mix of skills and backgrounds in your team, and who benefits from the project.</p></div></div><textarea class="fld area" id="team_diversity_description" name="team_diversity_description" rows="4" placeholder="Type your answer here..."></textarea><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Ctrl + Enter</strong> ⏎</span><button type="button" class="skipbtn" data-skip>Skip</button></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="budget"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">26 →</span><div><p class="q" id="q-26">How will you spend the voucher?</p><p class="qdesc">Budget in INR across six categories. Enter 0 if a category does not apply — the total is calculated for you.</p></div></div><div class="budgetrows"><div class="budgetrow"><label for="budget_rd_design">R&D and design</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_rd_design" name="budget_rd_design" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_raw_materials">Raw materials</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_raw_materials" name="budget_raw_materials" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_fabrication_prototype">Fabrication and prototype</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_fabrication_prototype" name="budget_fabrication_prototype" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_ipr_patents">IPR and patents</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_ipr_patents" name="budget_ipr_patents" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_market_research_testing_certification">Market research, testing and certification</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_market_research_testing_certification" name="budget_market_research_testing_certification" type="number" min="0" step="1" value="0"></span></div><div class="budgetrow"><label for="budget_feasibility_commercialisation">Feasibility and commercialisation</label><span class="money"><span class="cur">INR</span><input class="fld milestone-cost" id="budget_feasibility_commercialisation" name="budget_feasibility_commercialisation" type="number" min="0" step="1" value="0"></span></div></div>
+      <div class="meter" aria-live="polite"><div class="meterhead"><span>Total</span><strong>INR <span id="budget-total">0</span></strong></div>
+      <div class="metertrack" aria-hidden="true"><div class="meterfill" id="meter-fill"></div></div>
+      <div class="meterticks"><span>INR 0</span><span id="meter-max">Select voucher A or B</span></div>
+      <p class="meternote" id="meter-note">Choose a voucher to scale this bar.</p></div><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="date"  hidden><div class="qhead"><span class="qnum" aria-hidden="true">27 →</span><div><label class="q" for="target_completion_date">When will it be ready?</label><p class="qdesc">Target completion date for the prototype or market-ready product.</p></div></div><input class="fld" id="target_completion_date" name="target_completion_date" type="date" placeholder=""><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="file" data-file-max-mb="15" data-file-exts=".ppt,.pptx,.pdf" hidden><div class="qhead"><span class="qnum" aria-hidden="true">28 →</span><div><label class="q" for="deck">Attach your presentation</label><p class="qdesc">PPT, PPTX or PDF. Maximum 15 MB.</p></div></div>
+      <div class="upload" data-upload>
+        <input class="filein" id="deck" name="deck" type="file" accept=".ppt,.pptx,.pdf">
+        <label class="drop" for="deck"><span class="dropicon" aria-hidden="true">↑</span>
+          <span><strong>Choose file</strong> or drag here</span><small>Size limit 15 MB</small></label>
+        <div class="filechip" hidden><span class="filename">No file selected</span>
+          <button type="button" class="fileremove" data-remove-file aria-label="Remove file">×</button></div>
+      </div><div class="actions"><button type="button" class="cta okbtn" data-next>✓ OK</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+<section class="step" data-step data-validate="none"  hidden><p class="kicker">Almost done</p><h2 class="reviewtitle">Ready to submit?</h2>
+      <p class="qdesc">Check the essentials below. By submitting, you confirm the details are accurate and the text is your own work.</p>
+      <dl class="summary"><div><dt>Name</dt><dd data-summary="applicant_name">—</dd><button type="button" class="editbtn" data-goto-field="applicant_name">Edit</button></div><div><dt>Email</dt><dd data-summary="applicant_email">—</dd><button type="button" class="editbtn" data-goto-field="applicant_email">Edit</button></div><div><dt>Voucher</dt><dd data-summary="voucher">—</dd><button type="button" class="editbtn" data-goto-field="voucher">Edit</button></div><div><dt>Project</dt><dd data-summary="project_title">—</dd><button type="button" class="editbtn" data-goto-field="project_title">Edit</button></div><div><dt>Product</dt><dd data-summary="product_name">—</dd><button type="button" class="editbtn" data-goto-field="product_name">Edit</button></div><div><dt>Team</dt><dd data-summary="team">—</dd><button type="button" class="editbtn" data-goto-field="team_member_count">Edit</button></div><div><dt>Budget total</dt><dd data-summary="budget">—</dd><button type="button" class="editbtn" data-goto-field="budget_rd_design">Edit</button></div><div><dt>Target date</dt><dd data-summary="target_completion_date">—</dd><button type="button" class="editbtn" data-goto-field="target_completion_date">Edit</button></div><div><dt>Presentation</dt><dd data-summary="deck">—</dd><button type="button" class="editbtn" data-goto-field="deck">Edit</button></div></dl><div class="actions"><button type="submit" class="cta okbtn">✓ Submit</button><span class="hint">press <strong>Enter</strong> ⏎</span></div><p class="err" role="alert" aria-live="assertive" hidden></p></section>
+
+      <div class="footbar">
+        <p class="progresslabel" id="progress-label" aria-hidden="true">0% completed</p>
+        <div class="navbtns">
+          <button type="button" class="navbtn" id="nav-prev" aria-label="Previous question">⌃</button>
+          <button type="button" class="navbtn" id="nav-next" aria-label="Next question">⌄</button>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+<script>
+(() => {
+  const v = document.querySelector('.hero__vid');
+  if (!v) return;
+  const on = () => v.classList.add('is-on');
+  if (v.readyState >= 2) on(); else v.addEventListener('loadeddata', on, { once: true });
+})();
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('entrance-pending')) return;
+
+  const finish = () => {
+    root.classList.remove('entrance-pending');
+    window.clearTimeout(window.entranceFallback);
+    animations.forEach(animation => animation.cancel());
+  };
+  const animations = [];
+  if (!Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finish();
+    return;
+  }
+
+  const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const soft = (distance) => [
+    { opacity: 0, transform: `translate3d(0, ${distance}px, 0)` },
+    { opacity: 1, transform: 'none' }
+  ];
+  const masked = (distance) => [
+    { opacity: 0, transform: `translate3d(0, ${distance}px, 0)`, clipPath: 'inset(0 0 100% 0)' },
+    { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)' }
+  ];
+  const add = (element, frames, at, duration) => {
+    animations.push(element.animate(frames, { delay: at, duration, easing: ease, fill: 'both' }));
+  };
+
+  const start = () => {
+    if (!root.classList.contains('entrance-pending')) return;
+    const stacked = window.matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1180px)').matches;
+    const panelOffset = stacked ? 120 : 0;
+
+    add(document.querySelector('.quote blockquote'), masked(12), 150, 850);
+    add(document.querySelector('.quote__foot'), soft(7), 660, 520);
+    add(document.querySelector('.brand'), soft(5), 100 + panelOffset, 480);
+    add(document.querySelector('.title'), masked(10), 350 + panelOffset, 760);
+    add(document.querySelector('.lede'), soft(6), 690 + panelOffset, 460);
+
+    document.querySelectorAll('.tool').forEach((card, index) => {
+      const row = Math.floor(index / 2);
+      const column = index % 2;
+      add(card, soft(8), 880 + panelOffset + row * 155 + column * 55, 510);
+    });
+    add(document.querySelector('.cta'), soft(7), 1350 + panelOffset, 500);
+    add(document.querySelector('.foot'), soft(4), 1530 + panelOffset, 430);
+
+    Promise.all(animations.map(animation => animation.finished)).then(finish, finish);
+  };
+
+  document.fonts.ready.then(start, start);
+})();
+</script>
+<script>
+/* ── IVP one-question flow; step motion reuses the template's own
+      easing (cubic-bezier(0.22,1,0.36,1)) and masked/soft rise patterns ── */
+(() => {
+  const form = document.getElementById('ivp-form');
+  const steps = [...form.querySelectorAll('[data-step]')];
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-label');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  let cur = 0, firstShow = true;
+
+  const words = t => (t.trim().match(/\S+/g) || []).length;
+  const inr = n => n.toLocaleString('en-IN');
+
+  function animateIn(step) {
+    if (reduced || !Element.prototype.animate) return;
+    const kids = [...step.children];
+    kids.forEach((el, i) => {
+      const masked = i === 0;
+      el.animate(masked
+        ? [{opacity:0, transform:'translate3d(0,10px,0)', clipPath:'inset(0 0 100% 0)'},
+           {opacity:1, transform:'none', clipPath:'inset(0 0 0 0)'}]
+        : [{opacity:0, transform:'translate3d(0,8px,0)'},
+           {opacity:1, transform:'none'}],
+        {delay: i * 70, duration: masked ? 640 : 510, easing: EASE, fill: 'both'});
+    });
+  }
+  function show(i, focus = true) {
+    steps.forEach((s, j) => { s.hidden = j !== i; });
+    cur = i;
+    const pct = Math.round(i / (steps.length - 1) * 100);
+    fill.style.width = pct + '%';
+    label.textContent = pct + '% completed';
+    document.getElementById('nav-prev').disabled = i === 0;
+    document.getElementById('nav-next').disabled = i === steps.length - 1;
+    if (i === steps.length - 1) fillSummary();
+    if (firstShow) firstShow = false; else animateIn(steps[i]);
+    const scroller = steps[i].closest('.panel__inner, .fcard');
+    if (scroller) scroller.scrollTop = 0;
+    if (focus) {
+      const t = steps[i].querySelector('input:not([type=radio]):not([type=file]), textarea, [data-next], button[type=submit]');
+      if (t) setTimeout(() => t.focus({preventScroll: true}), reduced ? 0 : 120);
+    }
+  }
+  function fail(step, msg) {
+    const e = step.querySelector('.err');
+    e.textContent = msg; e.hidden = false;
+    if (!reduced) { step.classList.remove('shake'); void step.offsetWidth; step.classList.add('shake'); }
+    return false;
+  }
+  function validate(step) {
+    const kind = step.dataset.validate;
+    const e = step.querySelector('.err'); if (e) e.hidden = true;
+    if (kind === 'none' || kind === 'optional') return true;
+    if (kind === 'choice') {
+      return step.querySelector('input[type=radio]:checked') ? true : fail(step, 'Please choose one option.');
+    }
+    if (kind === 'file') {
+      const inp = step.querySelector('input[type=file]');
+      if (!inp.files.length) return fail(step, 'Please attach the file to continue.');
+      const f = inp.files[0], max = +step.dataset.fileMaxMb * 1024 * 1024;
+      const exts = step.dataset.fileExts.split(',');
+      if (!exts.some(x => f.name.toLowerCase().endsWith(x))) return fail(step, 'That file type is not accepted here.');
+      if (f.size > max) return fail(step, 'File is larger than ' + step.dataset.fileMaxMb + ' MB.');
+      return true;
+    }
+    if (kind === 'team') {
+      const rows = [...step.querySelectorAll('.teamrow')];
+      const count = +step.querySelector('#team_member_count').value;
+      if (!count || count < 1 || count > 50) return fail(step, 'Enter the number of team members (1–50).');
+      for (const r of rows) {
+        const [role, disc] = r.querySelectorAll('input');
+        if (!role.value.trim() || !disc.value.trim()) return fail(step, "Fill in every member's role and discipline.");
+      }
+      return true;
+    }
+    if (kind === 'budget') {
+      for (const inp of step.querySelectorAll('.milestone-cost')) {
+        if (inp.value === '' || +inp.value < 0) return fail(step, 'Enter 0 or more in every budget category.');
+      }
+      return true;
+    }
+    const inp = step.querySelector('input, textarea');
+    const v = inp.value.trim();
+    if (!v) return fail(step, 'Please answer this question to continue.');
+    if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return fail(step, 'That email address does not look complete.');
+    if (kind === 'phone' && v.replace(/\D/g, '').length < 10) return fail(step, 'Enter a phone number with at least 10 digits.');
+    if (kind === 'date') {
+      const today = new Date(); today.setHours(0,0,0,0);
+      if (new Date(v + 'T00:00:00') < today) return fail(step, 'Target completion date cannot be in the past.');
+    }
+    if (kind === 'minwords' && words(v) < 80)
+      return fail(step, 'At least 80 words needed — currently ' + words(v) + '. Write it in your own words.');
+    return true;
+  }
+  function next() { if (cur < steps.length - 1 && validate(steps[cur])) show(cur + 1); }
+  function prev() { if (cur > 0) show(cur - 1); }
+
+  form.addEventListener('click', ev => {
+    if (ev.target.closest('[data-next]')) next();
+    if (ev.target.closest('[data-skip]')) { if (cur < steps.length - 1) show(cur + 1); }
+    const gotoBtn = ev.target.closest('[data-goto-field]');
+    if (gotoBtn) {
+      const field = form.querySelector('[name="' + gotoBtn.dataset.gotoField + '"]');
+      const idx = steps.indexOf(field.closest('[data-step]'));
+      if (idx >= 0) show(idx);
+    }
+  });
+  document.getElementById('nav-prev').addEventListener('click', prev);
+  document.getElementById('nav-next').addEventListener('click', next);
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const e = steps[cur].querySelector('.err');
+    e.textContent = 'Preview — submission is disabled in this design variant.';
+    e.hidden = false;
+  });
+
+  /* choices: select + tick/pop + auto-advance; A/B letter keys */
+  form.querySelectorAll('.choice input[type=radio]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const step = radio.closest('[data-step]');
+      step.querySelectorAll('.choice').forEach(c => c.classList.toggle('on', c.contains(radio) && radio.checked));
+      if (!reduced && Element.prototype.animate) {
+        const mark = radio.closest('.choice').querySelector('.tool__mark, .tagkey');
+        if (mark) mark.animate(
+          [{transform:'scale(.4)'},{transform:'scale(1.25)',offset:.6},{transform:'scale(1)'}],
+          {duration:280, easing:EASE});
+      }
+      setTimeout(() => { if (steps[cur] === step) next(); }, reduced ? 60 : 420);
+    });
+  });
+
+  document.addEventListener('keydown', ev => {
+    const step = steps[cur];
+    const tag = (document.activeElement || {}).tagName;
+    if (ev.key === 'Enter') {
+      if (tag === 'TEXTAREA' && !(ev.ctrlKey || ev.metaKey)) return;
+      if (tag === 'BUTTON' && document.activeElement.type === 'submit') return;
+      ev.preventDefault();
+      if (cur === steps.length - 1) form.requestSubmit(); else next();
+      return;
+    }
+    if ((ev.key === 'a' || ev.key === 'b' || ev.key === 'A' || ev.key === 'B')
+        && step.dataset.validate === 'choice' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      const radios = step.querySelectorAll('input[type=radio]');
+      const r = radios[ev.key.toLowerCase() === 'a' ? 0 : 1];
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change')); }
+      else if (r) next();
+    }
+  });
+
+  /* word counts */
+  form.querySelectorAll('[data-count-for]').forEach(el => {
+    const ta = form.querySelector('[name="' + el.dataset.countFor + '"]');
+    const min = el.dataset.minWords;
+    ta.addEventListener('input', () => {
+      const n = words(ta.value);
+      el.textContent = n + ' words' + (min ? ' / min ' + min : '');
+      el.classList.toggle('ok', !!min && n >= +min);
+    });
+  });
+
+  /* uploads */
+  form.querySelectorAll('[data-upload]').forEach(up => {
+    const inp = up.querySelector('input[type=file]');
+    const drop = up.querySelector('.drop'), chip = up.querySelector('.filechip');
+    const nameEl = up.querySelector('.filename');
+    const render = () => {
+      const f = inp.files[0];
+      chip.hidden = !f; drop.hidden = !!f;
+      if (f) nameEl.textContent = f.name + ' (' + (f.size/1048576).toFixed(1) + ' MB)';
+    };
+    inp.addEventListener('change', render);
+    up.querySelector('[data-remove-file]').addEventListener('click', () => { inp.value=''; render(); });
+    ['dragover','dragenter'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(t => drop.addEventListener(t, ev => { ev.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', ev => {
+      if (ev.dataTransfer.files.length) { inp.files = ev.dataTransfer.files; render(); }
+    });
+  });
+
+  /* team rows */
+  const teamBox = document.getElementById('team-members');
+  const countInp = document.getElementById('team_member_count');
+  function renumber() {
+    const rows = [...teamBox.querySelectorAll('.teamrow')];
+    rows.forEach((r, i) => {
+      r.querySelector('.memberno b').textContent = String(i+1).padStart(2,'0');
+      const [roleL, discL] = r.querySelectorAll('.teamfield label');
+      roleL.textContent = 'Member ' + (i+1) + ' role';
+      discL.textContent = 'Member ' + (i+1) + ' discipline';
+    });
+    countInp.value = rows.length;
+  }
+  document.getElementById('add-team-member').addEventListener('click', () => {
+    if (teamBox.children.length >= 50) return;
+    const row = teamBox.querySelector('.teamrow').cloneNode(true);
+    row.querySelectorAll('input').forEach(i => i.value = '');
+    teamBox.appendChild(row); renumber();
+    if (!reduced && Element.prototype.animate)
+      row.animate([{opacity:0,transform:'translate3d(0,8px,0)'},{opacity:1,transform:'none'}],
+                  {duration:510, easing:EASE, fill:'both'});
+    row.querySelector('input').focus();
+  });
+  teamBox.addEventListener('click', ev => {
+    const btn = ev.target.closest('.rowremove');
+    if (btn && teamBox.children.length > 1) { btn.closest('.teamrow').remove(); renumber(); }
+  });
+  countInp.addEventListener('change', () => {
+    let want = Math.max(1, Math.min(50, +countInp.value || 1));
+    while (teamBox.children.length < want)
+      document.getElementById('add-team-member').click();
+    while (teamBox.children.length > want) teamBox.lastElementChild.remove();
+    renumber();
+  });
+
+  /* budget meter */
+  const voucherAmt = () => {
+    const v = form.querySelector('input[name=voucher]:checked');
+    return v ? (v.value === 'A' ? 300000 : 700000) : 0;
+  };
+  function budget() {
+    let total = 0;
+    form.querySelectorAll('.milestone-cost').forEach(i => total += +i.value || 0);
+    document.getElementById('budget-total').textContent = inr(total);
+    const cap = voucherAmt();
+    document.getElementById('meter-fill').style.width =
+      cap ? Math.min(100, total / cap * 100) + '%' : '0%';
+    document.getElementById('meter-max').textContent =
+      cap ? 'INR ' + inr(cap) : 'Select voucher A or B';
+    document.getElementById('meter-note').textContent = !cap
+      ? 'Choose a voucher to scale this bar.'
+      : total > cap ? 'INR ' + inr(total - cap) + ' over the voucher amount.'
+      : 'INR ' + inr(cap - total) + ' of the voucher remaining.';
+    return total;
+  }
+  form.querySelectorAll('.milestone-cost').forEach(i => i.addEventListener('input', budget));
+  form.querySelectorAll('input[name=voucher]').forEach(r => r.addEventListener('change', budget));
+  budget();
+
+  function fillSummary() {
+    const val = n => { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    const set = (k, v) => { form.querySelector('[data-summary="' + k + '"]').textContent = v || '—'; };
+    set('applicant_name', val('applicant_name'));
+    set('applicant_email', val('applicant_email'));
+    const v = form.querySelector('input[name=voucher]:checked');
+    set('voucher', v ? 'Voucher ' + v.value + ' — INR ' + inr(voucherAmt()) : '');
+    set('project_title', val('project_title'));
+    set('product_name', val('product_name'));
+    set('team', countInp.value + ' member' + (+countInp.value === 1 ? '' : 's'));
+    set('budget', 'INR ' + inr(budget()));
+    set('target_completion_date', val('target_completion_date'));
+    const deck = form.querySelector('[name=deck]');
+    set('deck', deck.files.length ? deck.files[0].name : '');
+  }
+
+  form.querySelectorAll('input[name=voucher_preview]').forEach(p => {
+    p.addEventListener('change', () => {
+      const r = form.querySelector('input[name=voucher][value="' + p.value + '"]');
+      if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
+    });
+  });
+  show(0, false);
+})();
+</script>
+</body>
+</html>
